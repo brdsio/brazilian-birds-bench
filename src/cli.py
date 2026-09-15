@@ -23,6 +23,7 @@ import random
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
@@ -357,6 +358,10 @@ def build(cbro_path: Path, avilist_path: Path, output_path: Path,
     help="Resume an interrupted run: skip completed rows, retry errors.",
 )
 @click.option(
+    "--concurrency", type=click.IntRange(min=1), default=1, show_default=True,
+    help="Number of independent OpenRouter requests to run concurrently.",
+)
+@click.option(
     "--dry-run", is_flag=True, default=False,
     help="Estimate token count and cost without making API calls.",
 )
@@ -364,7 +369,7 @@ def run(model: str, dataset_path: Path, output_path: Path | None,
         token: str | None, max_tokens: int | None, temperature: float,
         reasoning_effort: str, benchmark_mode: str | None,
         config_path: Path, provider: str | None, allow_provider_fallback: bool,
-        resume: bool, dry_run: bool) -> None:
+        resume: bool, concurrency: int, dry_run: bool) -> None:
     """Run the benchmark against an LLM via OpenRouter."""
     from .runner import ESTIMATED_PROMPT_TOKENS, get_openrouter_token, process_row
     from .scoring import build_name_index, score_row
@@ -441,7 +446,8 @@ def run(model: str, dataset_path: Path, output_path: Path | None,
         f"{f', {skipped} skipped without eBird/AviList match' if skipped else ''})\n"
         f"Output:         {output_path}\n"
         f"Temperature:    {temperature}\n"
-        f"Max tokens:     {max_tokens}",
+        f"Max tokens:     {max_tokens}\n"
+        f"Concurrency:    {concurrency}",
         err=True,
     )
 
@@ -473,6 +479,7 @@ def run(model: str, dataset_path: Path, output_path: Path | None,
         "provider_config": provider_config,
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "concurrency": concurrency,
         "dataset": str(dataset_path),
     }
 
@@ -533,25 +540,29 @@ def run(model: str, dataset_path: Path, output_path: Path | None,
         writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
 
-        # Always emit dataset order. Identity is cbro_id, never CSV position.
-        for i, row in enumerate(dataset):
+        def _process(item: tuple[int, dict[str, str]]) -> dict:
+            i, row = item
             previous = existing_by_id.get(row["cbro_id"])
             if previous is not None and previous.get("finish_reason") != "error":
-                scored = score_row(previous, name_index)
-            else:
-                scored = process_row(
-                    row, model, resolved_token,
-                    temperature=temperature, max_tokens=max_tokens,
-                    reasoning_config=reasoning_config,
-                    provider_config=provider_config,
-                    benchmark_mode=effective_mode,
-                    index=i + 1, total=total,
-                    score_fn=_score,
-                    run_metadata=run_meta,
-                )
-            writer.writerow(scored)
-            fh.flush()
-            all_scored.append(scored)
+                return score_row(previous, name_index)
+            return process_row(
+                row, model, resolved_token,
+                temperature=temperature, max_tokens=max_tokens,
+                reasoning_config=reasoning_config,
+                provider_config=provider_config,
+                benchmark_mode=effective_mode,
+                index=i + 1, total=total,
+                score_fn=_score,
+                run_metadata=run_meta,
+            )
+
+        # Always emit dataset order. Identity is cbro_id, never CSV position.
+        items = enumerate(dataset)
+        with ThreadPoolExecutor(max_workers=concurrency) as executor:
+            for scored in executor.map(_process, items):
+                writer.writerow(scored)
+                fh.flush()
+                all_scored.append(scored)
 
     _print_run_summary(all_scored, output_path)
 

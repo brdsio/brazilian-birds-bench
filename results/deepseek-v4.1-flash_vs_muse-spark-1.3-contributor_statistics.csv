@@ -1,0 +1,4 @@
+﻿analysis,left,right,metric,n,estimate,ci_low,ci_high,left_only_correct,right_only_correct,p_value
+bootstrap_ci,results/deepseek--deepseek-v4.1-flash_reasoning.csv,,acceptable_match,1836,0.5038126361655774,0.4809368191721133,0.5266884531590414,,,
+bootstrap_ci,results/meta--muse-spark-1.3-contributor_reasoning.csv,,acceptable_match,1836,0.644880174291939,0.6230936819172114,0.6666666666666666,,,
+mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/meta--muse-spark-1.3-contributor_reasoning.csv,acceptable_match,1836,,,,134,393,1.6005462291291196e-30

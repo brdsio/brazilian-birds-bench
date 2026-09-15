@@ -24,6 +24,8 @@
     "openai/gpt-5.5",
     "openai/gpt-5.4-mini",
     "deepseek/deepseek-v4-pro",
+    "deepseek/deepseek-v4.1-flash",
+    "meta/muse-spark-1.3-contributor",
     "moonshotai/kimi-k2.6",
     "mistralai/mistral-small-2603",
     "qwen/qwen3.7-plus"
@@ -71,6 +73,14 @@
       "effort": "minimal",
       "exclude": true
     },
+    "deepseek/deepseek-v4.1-flash": {
+      "effort": "minimal",
+      "exclude": true
+    },
+    "meta/muse-spark-1.3-contributor": {
+      "effort": "minimal",
+      "exclude": true
+    },
     "moonshotai/kimi-k2.6": {
       "effort": "minimal",
       "exclude": true
@@ -96,6 +106,8 @@
       "openai/gpt-5.5",
       "openai/gpt-5.4-mini",
       "deepseek/deepseek-v4-pro",
+      "deepseek/deepseek-v4.1-flash",
+      "meta/muse-spark-1.3-contributor",
       "mistralai/mistral-small-2603",
       "moonshotai/kimi-k2.6",
       "qwen/qwen3.7-plus"

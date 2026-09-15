@@ -1,0 +1,21 @@
+{
+  "benchmark_mode": "reasoning",
+  "concurrency": 16,
+  "config_sha256": "651641b3865d7cf7a5cc76229ac24ab11c4060caf6067755ba43bddcbc4e9b58",
+  "dataset": "src/data/benchmark_dataset.csv",
+  "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
+  "git_commit": "861295cb63326252421fb3119d0aad935716ad8e",
+  "max_tokens": 2048,
+  "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
+  "provider_config": null,
+  "provider_fallback_allowed": "False",
+  "python_version": "3.12.3",
+  "reasoning_config": {
+    "effort": "minimal"
+  },
+  "requested_model": "meta/muse-spark-1.3-contributor",
+  "requested_provider": "",
+  "requests_version": "2.34.2",
+  "run_started_at_utc": "2026-09-15T14:36:38.576424+00:00",
+  "temperature": 0.0
+}
