@@ -190,6 +190,8 @@ species per batch and 512 output tokens for Fable 5.1), submits only one batch
 at a time, waits, scores and saves it, then continues automatically. Progress
 is written after every transition. If the process is interrupted, run the same
 command again: it resumes the active remote batch and skips collected species.
+Status checks retry transient errors (such as HTTP 503) for about five minutes;
+submissions are never retried automatically, to avoid paying for a batch twice.
 Use `--dry-run` to inspect the chunk plan without submitting anything.
 
 ## 3. Scoring (`bbb score`)
@@ -220,6 +222,7 @@ Three layers of metrics are recorded per row:
    | 3        | `intra_order`  | wrong species, same order            |
    | 4        | `hallucinated` | name not found among known species   |
    | —        | `api_error`    | request failed                       |
+   | —        | `blocked`      | stopped by the provider content filter |
    | —        | `truncated`    | generation exhausted its token limit|
    | —        | `empty_response` | completed without answer           |
 
@@ -252,13 +255,14 @@ re-apply scoring.
 
 ## Results
 
-Benchmarks run June–September 2026 via OpenRouter — zero-shot, `temperature 0`,
+Benchmarks run June–December 2026 via OpenRouter — zero-shot, `temperature 0`,
 single run per species, **1,836 scored species** (those with both an eBird and
 AviList match). The original `no_reasoning` and `reasoning` snapshots are dated
 2026-06-24 and 2026-06-29 (see the `benchmarks-*` git tags); Fable 5.1 and
 GPT-5.6 were added on 2026-09-02 for v1.1; Gemini 3.8 Flash and GPT-6 Astra were
 added on 2026-09-08 for v1.2; DeepSeek V4.1 Flash and Muse Spark 1.3 Contributor
-were added on 2026-09-15. `accept` = the answer matches the English name of any
+were added on 2026-09-15; Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5,
+and GPT-6 Luna were added on 2026-12-12 for v1.3. `accept` = the answer matches the English name of any
 of the three authorities (CBRO/eBird/AviList).
 `qwen3.7-plus` reasoning is a **partial run (655/1,836 rows)** — its percentages
 are not directly comparable.
@@ -267,10 +271,12 @@ are not directly comparable.
 
 | Model | no_reasoning | reasoning |
 |-------|-------------:|----------:|
-| openai/gpt-6-astra           | — | **83.17%** |
+| anthropic/claude-opus-5.5    | — | **88.29%** |
+| openai/gpt-6-astra           | — | 83.17% |
 | openai/gpt-5.6-sol           | — | 78.16% |
 | openai/gpt-5.5               | 33.44% | 73.04% |
 | meta/muse-spark-1.3-contributor | — | 64.49% |
+| openai/gpt-6-luna            | — | 53.38% |
 | deepseek/deepseek-v4.1-flash | — | 50.38% |
 | anthropic/claude-opus-4.8    | 32.19% | 48.64% |
 | google/gemini-3.8-flash      | — | 47.49% |
@@ -281,9 +287,34 @@ are not directly comparable.
 | openai/gpt-5.4-mini          | 18.79% | 29.30% |
 | moonshotai/kimi-k2.6         | 18.95% | 26.09% |
 | qwen/qwen3.7-plus            | 20.37% | 29.01%* |
+| anthropic/claude-sonnet-5.5  | — | 20.48%† |
 | mistralai/mistral-small-2603 | 16.34% | 18.85% |
+| anthropic/claude-haiku-5.5   | — | 15.96% |
 
-<sub>* partial run (655 rows)</sub>
+<sub>* partial run (655 rows) · † 418 responses blocked by the provider's content
+filter and counted as incorrect; mixed batch/synchronous run (see notes)</sub>
+
+![Reasoning leaderboard](assets/charts/vertical_brand_leaderboard_aa_style_v1_3.png)
+
+#### Notes on the 2026-12-12 runs
+
+- **Switch from batch to synchronous requests.** GPT-6 Luna, Claude Opus 5.5,
+  and Claude Sonnet 5.5 were started on the asynchronous Batch API and moved to
+  synchronous requests because the batches were taking too long. Luna and Opus
+  were run in full synchronously, and their earlier batch answers are not used.
+  Sonnet is a **mixed run**: 1,400 species come from batches and 436 from
+  synchronous requests, identified per row by `execution_mode` and `batch_id`.
+  Claude Haiku 5.5 ran entirely in batches. Prompt, reasoning effort,
+  temperature, and token limit were the same in both modes. On the 200 species
+  Luna answered both ways, accuracy was similar (131 batch vs. 133 synchronous).
+- **Blocked responses.** The provider's content filter stopped 418 Claude Sonnet
+  5.5 responses (22.8%) and 5 Claude Haiku 5.5 responses before completion
+  (`finish_reason: content_filter`). They are scored as `blocked`, remain in the
+  denominator, and were not rerun.
+- **Output format.** Sonnet 5.5 and Haiku 5.5 often wrote their deliberation in
+  the answer despite the name-only instruction (about 64% and 56% of responses).
+  Such answers do not match even when they end with the right name, so these two
+  scores reflect instruction following as well as bird knowledge.
 
 ### Error types — no_reasoning
 
@@ -301,23 +332,27 @@ are not directly comparable.
 
 ### Error types — reasoning
 
-| Model | correct | intra_genus | intra_family | intra_order | hallucinated | API error | truncated |
-|-------|--------:|------------:|-------------:|------------:|-------------:|----------:|----------:|
-| openai/gpt-6-astra           | 1527 |  63 |  81 |  40 | 125 | 0 |   0 |
-| openai/gpt-5.6-sol           | 1435 |  74 | 102 |  39 | 181 | 0 |   5 |
-| openai/gpt-5.5               | 1341 |  91 | 117 |  71 | 214 | 0 |   2 |
-| meta/muse-spark-1.3-contributor | 1184 | 101 | 163 | 113 | 275 | 0 |   0 |
-| deepseek/deepseek-v4.1-flash |  925 |  87 | 188 | 103 | 147 | 0 | 385 |
-| anthropic/claude-opus-4.8    |  893 | 182 | 316 | 136 | 302 | 0 |   7 |
-| google/gemini-3.8-flash      |  872 | 187 | 280 | 134 | 361 | 0 |   2 |
-| google/gemini-3.1-flash-lite |  827 | 182 | 317 | 137 | 373 | 0 |   0 |
-| anthropic/claude-fable-5.1   |  808 | 147 | 290 | 187 | 374 | 0 |  30 |
-| deepseek/deepseek-v4-pro     |  777 | 115 | 289 | 211 | 365 | 7 |  72 |
-| anthropic/claude-sonnet-4.6  |  703 | 138 | 338 | 205 | 449 | 0 |   3 |
-| openai/gpt-5.4-mini          |  538 | 104 | 200 | 153 | 841 | 0 |   0 |
-| moonshotai/kimi-k2.6         |  479 |  69 | 190 | 191 | 315 | 4 | 588 |
-| qwen/qwen3.7-plus *(partial)* | 190 |  37 | 101 |  10 | 315 | 2 |   0 |
-| mistralai/mistral-small-2603 |  346 |  86 | 269 | 192 | 900 | 0 |  43 |
+| Model | correct | intra_genus | intra_family | intra_order | hallucinated | API error | truncated | blocked |
+|-------|--------:|------------:|-------------:|------------:|-------------:|----------:|----------:|--------:|
+| anthropic/claude-opus-5.5    | 1621 |  37 |  62 |  33 |  83 | 0 |   0 |   0 |
+| openai/gpt-6-astra           | 1527 |  63 |  81 |  40 | 125 | 0 |   0 |   0 |
+| openai/gpt-5.6-sol           | 1435 |  74 | 102 |  39 | 181 | 0 |   5 |   0 |
+| openai/gpt-5.5               | 1341 |  91 | 117 |  71 | 214 | 0 |   2 |   0 |
+| meta/muse-spark-1.3-contributor | 1184 | 101 | 163 | 113 | 275 | 0 |   0 |   0 |
+| openai/gpt-6-luna            |  980 | 104 | 196 |  94 | 462 | 0 |   0 |   0 |
+| deepseek/deepseek-v4.1-flash |  925 |  87 | 188 | 103 | 147 | 0 | 385 |   0 |
+| anthropic/claude-opus-4.8    |  893 | 182 | 316 | 136 | 302 | 0 |   7 |   0 |
+| google/gemini-3.8-flash      |  872 | 187 | 280 | 134 | 361 | 0 |   2 |   0 |
+| google/gemini-3.1-flash-lite |  827 | 182 | 317 | 137 | 373 | 0 |   0 |   0 |
+| anthropic/claude-fable-5.1   |  808 | 147 | 290 | 187 | 374 | 0 |  30 |   0 |
+| deepseek/deepseek-v4-pro     |  777 | 115 | 289 | 211 | 365 | 7 |  72 |   0 |
+| anthropic/claude-sonnet-4.6  |  703 | 138 | 338 | 205 | 449 | 0 |   3 |   0 |
+| openai/gpt-5.4-mini          |  538 | 104 | 200 | 153 | 841 | 0 |   0 |   0 |
+| moonshotai/kimi-k2.6         |  479 |  69 | 190 | 191 | 315 | 4 | 588 |   0 |
+| qwen/qwen3.7-plus *(partial)* | 190 |  37 | 101 |  10 | 315 | 2 |   0 |   0 |
+| anthropic/claude-sonnet-5.5  |  376 |  60 |  81 |  22 | 879 | 0 |   0 | 418 |
+| mistralai/mistral-small-2603 |  346 |  86 | 269 | 192 | 900 | 0 |  43 |   0 |
+| anthropic/claude-haiku-5.5   |  293 |  36 |  93 |  44 | 1365 | 0 |   0 |   5 |
 
 <sub>`correct` = acceptable match. Counts are per scored species; rows sum to
 1,836 (655 for the partial qwen run). Reasoning lifts accuracy for every model
@@ -337,7 +372,7 @@ ruff check .
 
 ## Methodology and citation
 
-The v1.2 release and its frozen v1.0 experimental protocol, statistical
+The v1.3 results and the frozen v1.0 experimental protocol, statistical
 procedure, limitations, and reproducibility notes are documented in
 [METHODS.md](METHODS.md). Citation
 metadata is provided in [CITATION.cff](CITATION.cff).

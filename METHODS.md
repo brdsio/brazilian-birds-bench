@@ -1,6 +1,6 @@
 # Benchmark protocol
 
-This document describes the Brazilian Birds Bench v1.2 release. It retains the
+This document describes the Brazilian Birds Bench v1.3 results. It retains the
 frozen v1.0 experimental protocol and adds new reasoning-model result sets.
 It should be read with the versioned configuration, dataset, result CSVs, and
 statistical reports distributed in this repository.
@@ -62,10 +62,30 @@ compute intervention.
 The original no-reasoning runs were captured on 2026-06-24 and the original
 reasoning runs on 2026-06-29. The Fable 5.1 and GPT-5.6 reasoning runs added in
 v1.1 were captured on 2026-09-02. The Gemini 3.8 Flash and GPT-6 Astra runs
-added in v1.2 were completed on 2026-09-08. The Qwen reasoning run was deliberately
+added in v1.2 were completed on 2026-09-08. The Claude Opus 5.5, Claude Sonnet
+5.5, Claude Haiku 5.5, and GPT-6 Luna runs added in v1.3 were completed on
+2026-12-12. The Qwen reasoning run was deliberately
 stopped after 655 of 1,836
 species because of excessive latency and poor interim performance; it is
 reported as partial and is not directly comparable to complete-run percentages.
+
+## Execution mode of the v1.3 runs
+
+GPT-6 Luna, Claude Opus 5.5, and Claude Sonnet 5.5 were started on OpenRouter's
+asynchronous Batch API and switched to synchronous requests because the batches
+were taking too long. The protocol was otherwise unchanged: same prompt,
+reasoning effort, temperature, and token limit.
+
+- GPT-6 Luna and Claude Opus 5.5: all 1,836 species were run synchronously. The
+  200 species each had submitted or collected in batches are excluded.
+- Claude Sonnet 5.5: mixed run, with 1,400 species from batches and 436 from
+  synchronous requests. `execution_mode` and `batch_id` identify each row.
+- Claude Haiku 5.5: run entirely in batches.
+
+For the 200 species GPT-6 Luna answered in both modes, 131 were correct in batch
+and 133 synchronously (exact McNemar p = 0.86), though only 144 normalized
+answers were identical. This is a limited check on one model, not proof that the
+two modes are equivalent.
 
 ## Scoring
 
@@ -82,10 +102,13 @@ The reported outcomes are:
 - `match_source`: authorities supporting an acceptable answer;
 - taxonomic error distance: same genus, family, order, or name absent from the
   benchmark taxonomy index;
-- `generation_status`: complete, API error, truncated, or empty response.
+- `generation_status`: complete, API error, blocked, truncated, or
+  empty response.
 
 The primary accuracy shown in the README is `acceptable_match`. API failures,
-truncations, and empty responses remain in the denominator. Scoring partial
+blocked responses, truncations, and empty responses remain in the denominator.
+`blocked` (added in v1.3) marks responses stopped by the provider's content
+filter; no earlier published run contains one. Scoring partial
 runs uses the same complete 1,836-species taxonomy index as full runs.
 
 ## Statistical analysis
@@ -107,6 +130,7 @@ Raw model responses are retained in `results/`. The tags
 classifications, and original statistical reports. Tag `v1.1` adds the Fable
 5.1 and GPT-5.6 reasoning results without changing the reference dataset or
 scoring protocol. Tag `v1.2` adds the Gemini 3.8 Flash and GPT-6 Astra results.
+Version 1.3 adds the Claude 5.5 family and GPT-6 Luna.
 Dataset, prompt, and configuration hashes are recorded automatically for new
 runs.
 
