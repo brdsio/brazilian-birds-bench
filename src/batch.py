@@ -16,6 +16,8 @@ from .runner import SYSTEM_PROMPT, USER_TEMPLATE
 BATCHES_URL = "https://openrouter.ai/api/beta/batches"
 MODEL_URL = "https://openrouter.ai/api/v1/model"
 TERMINAL_STATUSES = {"completed", "failed", "cancelled", "expired"}
+TRANSIENT_STATUS_CODES = {429, 500, 502, 503, 504}
+STATUS_MAX_ATTEMPTS = 14
 _INVALID_CUSTOM_ID = re.compile(r"[^A-Za-z0-9_-]")
 
 
@@ -136,19 +138,32 @@ def submit_batch(
 
 
 def get_batch(batch_id: str, token: str) -> dict[str, Any]:
-    response: requests.Response | None = None
-    # A newly-created batch can briefly return 404 while it propagates from
-    # the submission service to the status service.
-    for attempt in range(4):
-        response = requests.get(
-            f"{BATCHES_URL}/{batch_id}",
-            headers={"Authorization": f"Bearer {token}"},
-            timeout=60,
-        )
-        if response.status_code != 404 or attempt == 3:
-            break
-        time.sleep(2)
-    assert response is not None
+    """Read a batch, riding out transient failures (about five minutes).
+
+    Only this idempotent read is retried. Submission is not, because repeating
+    it could create a duplicate paid batch.
+    """
+    for attempt in range(STATUS_MAX_ATTEMPTS):
+        last_attempt = attempt == STATUS_MAX_ATTEMPTS - 1
+        try:
+            response = requests.get(
+                f"{BATCHES_URL}/{batch_id}",
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=60,
+            )
+        except (requests.ConnectionError, requests.Timeout):
+            if last_attempt:
+                raise
+        else:
+            # A newly-created batch can briefly return 404 or 503 while it
+            # propagates. A lasting 404 means a wrong ID, so give up sooner.
+            retryable = (
+                response.status_code in TRANSIENT_STATUS_CODES
+                or (response.status_code == 404 and attempt < 3)
+            )
+            if last_attempt or not retryable:
+                break
+        time.sleep(min(2 ** (attempt + 1), 30))
     _raise_api_error(response)
     payload = response.json()
     return payload.get("data", payload)

@@ -49,6 +49,8 @@ def score_row(
     is_truncated = row.get("truncated") in (True, "True") or finish_reason == "length"
     if finish_reason == "error":
         generation_status = "api_error"
+    elif finish_reason == "content_filter":
+        generation_status = "blocked"
     elif is_truncated:
         generation_status = "truncated"
     elif not response:

@@ -1,0 +1,24 @@
+{
+  "benchmark_mode": "reasoning",
+  "concurrency": 10,
+  "config_sha256": "6156631080ba62d2edd76995951b3d02a3ee2ddec5ef5cc4fb5d4f828e4c64fe",
+  "dataset": "src/data/benchmark_dataset.csv",
+  "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
+  "execution_mode": "openrouter_synchronous",
+  "execution_note": "Switched from the Batch API to synchronous requests because the first batch was taking too long (no responses after about 2 hours). All 1,836 species were run synchronously; the 200-species batch is not part of this result. Requests refused for insufficient credit (HTTP 402) were retried with --resume; completed answers were never rerun.",
+  "git_commit": "8163f2a4b8da3e2ce565cf00dc10663243b0f9a2",
+  "max_tokens": 2048,
+  "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
+  "provider_config": null,
+  "provider_fallback_allowed": "False",
+  "python_version": "3.12.3",
+  "reasoning_config": {
+    "effort": "low"
+  },
+  "requested_model": "anthropic/claude-opus-5.5",
+  "requested_provider": "",
+  "requests_version": "2.34.2",
+  "run_completed_at_utc": "2026-12-12T15:32:58.875319+00:00",
+  "run_started_at_utc": "2026-12-12T14:59:17.091282+00:00",
+  "temperature": 0.0
+}
