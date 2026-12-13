@@ -135,7 +135,8 @@ Raw model responses are retained in `results/`. The tags
 classifications, and original statistical reports. Tag `v1.1` adds the Fable
 5.1 and GPT-5.6 reasoning results without changing the reference dataset or
 scoring protocol. Tag `v1.2` adds the Gemini 3.8 Flash and GPT-6 Astra results.
-Version 1.3 adds the Claude 5.5 family, GPT-6 Luna, and GPT-6.2 Sol.
+Tag `v1.3` adds DeepSeek V4.1 Flash, Muse Spark 1.3 Contributor, the Claude 5.5
+family, GPT-6 Luna, and GPT-6.2 Sol, and introduces the `blocked` status.
 Dataset, prompt, and configuration hashes are recorded automatically for new
 runs.
 
