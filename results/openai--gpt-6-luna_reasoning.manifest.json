@@ -1,0 +1,24 @@
+{
+  "benchmark_mode": "reasoning",
+  "concurrency": 10,
+  "config_sha256": "c121b632c19cdc77e3ff99390929b54dae192f833772c97e6a5fddd1016eaca7",
+  "dataset": "src/data/benchmark_dataset.csv",
+  "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
+  "execution_mode": "openrouter_synchronous",
+  "execution_note": "Switched from the Batch API to synchronous requests because the batches were taking too long (about 2 to 5 hours per 50 species). All 1,836 species were run from scratch synchronously; the 200 species collected in batches are not part of this result.",
+  "git_commit": "8163f2a4b8da3e2ce565cf00dc10663243b0f9a2",
+  "max_tokens": 2048,
+  "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
+  "provider_config": null,
+  "provider_fallback_allowed": "False",
+  "python_version": "3.12.3",
+  "reasoning_config": {
+    "effort": "minimal"
+  },
+  "requested_model": "openai/gpt-6-luna",
+  "requested_provider": "",
+  "requests_version": "2.34.2",
+  "run_completed_at_utc": "2026-12-12T12:51:01.203927+00:00",
+  "run_started_at_utc": "2026-12-12T12:38:40.948082+00:00",
+  "temperature": 0.0
+}

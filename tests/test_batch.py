@@ -1,6 +1,7 @@
 import json
 
 import pytest
+import requests
 from click.testing import CliRunner
 
 from src.batch import (
@@ -8,6 +9,7 @@ from src.batch import (
     batch_custom_id,
     batch_variant,
     build_request_body,
+    get_batch,
     parse_batch_result,
 )
 from src.cli import cli
@@ -163,3 +165,50 @@ def test_batch_status_rejects_completed_batch_run_without_active_id(tmp_path):
 
     assert result.exit_code != 0
     assert "No active batch ID found" in result.output
+
+
+def _fake_response(status_code, payload):
+    response = requests.Response()
+    response.status_code = status_code
+    response._content = json.dumps(payload).encode()
+    return response
+
+
+def _script_get(monkeypatch, outcomes):
+    """Replay outcomes for requests.get, repeating the last one."""
+    calls = []
+
+    def fake_get(*args, **kwargs):
+        outcome = outcomes[min(len(calls), len(outcomes) - 1)]
+        calls.append(outcome)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    monkeypatch.setattr("src.batch.requests.get", fake_get)
+    monkeypatch.setattr("src.batch.time.sleep", lambda seconds: None)
+    return calls
+
+
+def test_get_batch_retries_transient_failures(monkeypatch):
+    calls = _script_get(monkeypatch, [
+        _fake_response(503, {"error": {"message": "not readable yet"}}),
+        requests.ConnectionError("reset"),
+        _fake_response(200, {"data": {"id": "batch-1", "status": "completed"}}),
+    ])
+
+    assert get_batch("batch-1", "token")["status"] == "completed"
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize(
+    ("status_code", "attempts"), [(401, 1), (404, 4), (503, 14)],
+)
+def test_get_batch_gives_up_on_lasting_errors(monkeypatch, status_code, attempts):
+    calls = _script_get(
+        monkeypatch, [_fake_response(status_code, {"error": {"message": "no"}})],
+    )
+
+    with pytest.raises(requests.HTTPError, match=str(status_code)):
+        get_batch("batch-1", "token")
+    assert len(calls) == attempts

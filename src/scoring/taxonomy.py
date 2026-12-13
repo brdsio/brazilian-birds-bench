@@ -88,7 +88,10 @@ def classify_error(
 
     Returns one of:
         "correct"       acceptable match (exact or any-authority)
-        "refusal"       empty response or API error
+        "api_error"     request failed
+        "blocked"       provider content filter stopped the response
+        "truncated"     generation exhausted its token limit
+        "empty_response" completed without an answer
         "intra_genus"   wrong species, same genus
         "intra_family"  wrong species, same family
         "intra_order"   wrong species, same order
@@ -99,6 +102,8 @@ def classify_error(
 
     if finish_reason == "error":
         return "api_error"
+    if finish_reason == "content_filter":
+        return "blocked"
     if truncated or finish_reason == "length":
         return "truncated"
     if not normalized_response:
