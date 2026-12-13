@@ -35,6 +35,7 @@ MODELS = [
         "meta--muse-spark-1.3-contributor_reasoning.csv",
     ),
     ("GPT-6 Luna", None, "openai--gpt-6-luna_reasoning.csv"),
+    ("GPT-6.2 Sol", None, "openai--gpt-6.2-sol_reasoning_batch.csv"),
     ("DeepSeek V4.1 Flash", None, "deepseek--deepseek-v4.1-flash_reasoning.csv"),
     (
         "Claude Opus 4.8",
@@ -109,6 +110,7 @@ MODEL_LABS = {
     "Claude Sonnet 5.5†": "Anthropic",
     "Claude Haiku 5.5": "Anthropic",
     "GPT-6 Luna": "OpenAI",
+    "GPT-6.2 Sol": "OpenAI",
     "Muse Spark 1.3": "Meta",
     "DeepSeek V4.1 Flash": "DeepSeek",
     "GPT-6 Astra": "OpenAI",

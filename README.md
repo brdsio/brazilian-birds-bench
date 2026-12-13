@@ -262,7 +262,7 @@ AviList match). The original `no_reasoning` and `reasoning` snapshots are dated
 GPT-5.6 were added on 2026-09-02 for v1.1; Gemini 3.8 Flash and GPT-6 Astra were
 added on 2026-09-08 for v1.2; DeepSeek V4.1 Flash and Muse Spark 1.3 Contributor
 were added on 2026-09-15; Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5,
-and GPT-6 Luna were added on 2026-12-12 for v1.3. `accept` = the answer matches the English name of any
+GPT-6 Luna, and GPT-6.2 Sol were added on 2026-12-12 for v1.3. `accept` = the answer matches the English name of any
 of the three authorities (CBRO/eBird/AviList).
 `qwen3.7-plus` reasoning is a **partial run (655/1,836 rows)** — its percentages
 are not directly comparable.
@@ -277,6 +277,7 @@ are not directly comparable.
 | openai/gpt-5.5               | 33.44% | 73.04% |
 | meta/muse-spark-1.3-contributor | — | 64.49% |
 | openai/gpt-6-luna            | — | 53.38% |
+| openai/gpt-6.2-sol           | — | 50.44%‡ |
 | deepseek/deepseek-v4.1-flash | — | 50.38% |
 | anthropic/claude-opus-4.8    | 32.19% | 48.64% |
 | google/gemini-3.8-flash      | — | 47.49% |
@@ -292,7 +293,8 @@ are not directly comparable.
 | anthropic/claude-haiku-5.5   | — | 15.96% |
 
 <sub>* partial run (655 rows) · † 418 responses blocked by the provider's content
-filter and counted as incorrect; mixed batch/synchronous run (see notes)</sub>
+filter and counted as incorrect; mixed batch/synchronous run (see notes) · ‡ almost no reasoning at `minimal`
+effort (see notes)</sub>
 
 ![Reasoning leaderboard](assets/charts/vertical_brand_leaderboard_aa_style_v1_3.png)
 
@@ -304,7 +306,7 @@ filter and counted as incorrect; mixed batch/synchronous run (see notes)</sub>
   were run in full synchronously, and their earlier batch answers are not used.
   Sonnet is a **mixed run**: 1,400 species come from batches and 436 from
   synchronous requests, identified per row by `execution_mode` and `batch_id`.
-  Claude Haiku 5.5 ran entirely in batches. Prompt, reasoning effort,
+  Claude Haiku 5.5 and GPT-6.2 Sol ran entirely in batches. Prompt, reasoning effort,
   temperature, and token limit were the same in both modes. On the 200 species
   Luna answered both ways, accuracy was similar (131 batch vs. 133 synchronous).
 - **Blocked responses.** The provider's content filter stopped 418 Claude Sonnet
@@ -315,6 +317,11 @@ filter and counted as incorrect; mixed batch/synchronous run (see notes)</sub>
   the answer despite the name-only instruction (about 64% and 56% of responses).
   Such answers do not match even when they end with the right name, so these two
   scores reflect instruction following as well as bird knowledge.
+- **GPT-6.2 Sol barely reasons at `minimal` effort.** It used the same `minimal`
+  setting as the other OpenAI models, but its median response was 9 completion
+  tokens (essentially the name alone), against 125 for GPT-5.6 Sol. Its score
+  describes the model in this configuration and may understate what it can do
+  at a higher effort.
 
 ### Error types — no_reasoning
 
@@ -340,6 +347,7 @@ filter and counted as incorrect; mixed batch/synchronous run (see notes)</sub>
 | openai/gpt-5.5               | 1341 |  91 | 117 |  71 | 214 | 0 |   2 |   0 |
 | meta/muse-spark-1.3-contributor | 1184 | 101 | 163 | 113 | 275 | 0 |   0 |   0 |
 | openai/gpt-6-luna            |  980 | 104 | 196 |  94 | 462 | 0 |   0 |   0 |
+| openai/gpt-6.2-sol           |  926 | 155 | 263 | 127 | 365 | 0 |   0 |   0 |
 | deepseek/deepseek-v4.1-flash |  925 |  87 | 188 | 103 | 147 | 0 | 385 |   0 |
 | anthropic/claude-opus-4.8    |  893 | 182 | 316 | 136 | 302 | 0 |   7 |   0 |
 | google/gemini-3.8-flash      |  872 | 187 | 280 | 134 | 361 | 0 |   2 |   0 |
