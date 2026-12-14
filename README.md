@@ -262,8 +262,9 @@ AviList match). The original `no_reasoning` and `reasoning` snapshots are dated
 GPT-5.6 were added on 2026-09-02 for v1.1; Gemini 3.8 Flash and GPT-6 Astra were
 added on 2026-09-08 for v1.2; DeepSeek V4.1 Flash and Muse Spark 1.3 Contributor
 were added on 2026-09-15; Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5,
-GPT-6 Luna, and GPT-6.2 Sol were added on 2026-12-12 for v1.3. `accept` = the answer matches the English name of any
-of the three authorities (CBRO/eBird/AviList).
+GPT-6 Luna, and GPT-6.2 Sol were added on 2026-12-12 for v1.3. The GPT-6.3 Astra
+run finished on 2026-12-14. An acceptable answer matches the English name of
+any of the three authorities (CBRO, eBird, or AviList).
 `qwen3.7-plus` reasoning is a **partial run (655/1,836 rows)** — its percentages
 are not directly comparable.
 
@@ -273,6 +274,7 @@ are not directly comparable.
 |-------|-------------:|----------:|
 | anthropic/claude-opus-5.5    | — | **88.29%** |
 | openai/gpt-6-astra           | — | 83.17% |
+| openai/gpt-6.3-astra         | — | 79.30% |
 | openai/gpt-5.6-sol           | — | 78.16% |
 | openai/gpt-5.5               | 33.44% | 73.04% |
 | meta/muse-spark-1.3-contributor | — | 64.49% |
@@ -296,7 +298,17 @@ are not directly comparable.
 filter and counted as incorrect; mixed batch/synchronous run (see notes) · ‡ almost no reasoning at `minimal`
 effort (see notes)</sub>
 
-![Reasoning leaderboard](assets/charts/vertical_brand_leaderboard_aa_style_v1_3.png)
+![Reasoning leaderboard for the v1.3 release](assets/charts/vertical_brand_leaderboard_aa_style_v1_3.png)
+
+#### GPT-6.3 Astra run
+
+GPT-6.3 Astra ran through the OpenRouter Batch API with requested reasoning
+effort `minimal`, temperature 0, and a 2,048-token limit. It returned an
+acceptable name for 1,456 of 1,836 species (79.30%) and matched the CBRO name
+exactly for 1,421 species (77.40%). On the same species, GPT-6 Astra had 71
+more acceptable matches (3.87 percentage points).
+[Per-species results](results/openai--gpt-6.3-astra_reasoning_batch.csv)
+and [run manifest](results/openai--gpt-6.3-astra_reasoning_batch.manifest.json).
 
 #### Notes on the 2026-12-12 runs
 
@@ -343,6 +355,7 @@ effort (see notes)</sub>
 |-------|--------:|------------:|-------------:|------------:|-------------:|----------:|----------:|--------:|
 | anthropic/claude-opus-5.5    | 1621 |  37 |  62 |  33 |  83 | 0 |   0 |   0 |
 | openai/gpt-6-astra           | 1527 |  63 |  81 |  40 | 125 | 0 |   0 |   0 |
+| openai/gpt-6.3-astra         | 1456 |  70 |  88 |  48 | 174 | 0 |   0 |   0 |
 | openai/gpt-5.6-sol           | 1435 |  74 | 102 |  39 | 181 | 0 |   5 |   0 |
 | openai/gpt-5.5               | 1341 |  91 | 117 |  71 | 214 | 0 |   2 |   0 |
 | meta/muse-spark-1.3-contributor | 1184 | 101 | 163 | 113 | 275 | 0 |   0 |   0 |
