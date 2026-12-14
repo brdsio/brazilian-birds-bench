@@ -32,7 +32,8 @@
     "openai/gpt-6-luna",
     "anthropic/claude-haiku-5.5",
     "anthropic/claude-opus-5.5",
-    "anthropic/claude-sonnet-5.5"
+    "anthropic/claude-sonnet-5.5",
+    "openai/gpt-6.2-sol"
   ],
   "reasoning_by_model": {
     "google/gemini-3.1-flash-lite": {
@@ -112,6 +113,10 @@
     "anthropic/claude-sonnet-5.5": {
       "effort": "low",
       "exclude": true
+    },
+    "openai/gpt-6.2-sol": {
+      "effort": "minimal",
+      "exclude": true
     }
   },
   "reasoning_groups": {
@@ -134,7 +139,8 @@
       "mistralai/mistral-small-2603",
       "moonshotai/kimi-k2.6",
       "qwen/qwen3.7-plus",
-      "openai/gpt-6-luna"
+      "openai/gpt-6-luna",
+      "openai/gpt-6.2-sol"
     ],
     "fixed_budget_min_1024": [
       "anthropic/claude-opus-4.8",
@@ -174,6 +180,11 @@
     },
     "anthropic/claude-sonnet-5.5": {
       "chunk_size": 200,
+      "max_tokens": 2048,
+      "poll_seconds": 30
+    },
+    "openai/gpt-6.2-sol": {
+      "chunk_size": 100,
       "max_tokens": 2048,
       "poll_seconds": 30
     }

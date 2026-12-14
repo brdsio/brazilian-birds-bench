@@ -18,6 +18,7 @@ bootstrap_ci,results/anthropic--claude-opus-5.5_reasoning.csv,,acceptable_match,
 bootstrap_ci,results/anthropic--claude-sonnet-5.5_reasoning.csv,,acceptable_match,1836,0.2047930283224401,0.18627450980392157,0.2233115468409586,,,
 bootstrap_ci,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,,acceptable_match,1836,0.15958605664488018,0.14270152505446623,0.17647058823529413,,,
 bootstrap_ci,results/openai--gpt-6-luna_reasoning.csv,,acceptable_match,1836,0.5337690631808278,0.5108932461873639,0.5566448801742919,,,
+bootstrap_ci,results/openai--gpt-6.2-sol_reasoning_batch.csv,,acceptable_match,1836,0.5043572984749455,0.48148148148148145,0.5272331154684096,,,
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/google--gemini-3.8-flash_reasoning_batch.csv,acceptable_match,1836,,,,209,254,0.0407536748658425
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/anthropic--claude-opus-4.8_reasoning.csv,acceptable_match,1836,,,,212,278,0.0032796753800606276
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/anthropic--claude-sonnet-4.6_reasoning.csv,acceptable_match,1836,,,,298,174,1.2456204787836964e-08
@@ -36,6 +37,7 @@ mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/anthro
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,491,40,8.483838722093718e-100
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,574,40,3.5564413187873666e-122
 mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,149,302,4.948101051562171e-13
+mcnemar_exact,results/google--gemini-3.1-flash-lite_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,172,271,2.9458245555331688e-06
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthropic--claude-opus-4.8_reasoning.csv,acceptable_match,1836,,,,244,265,0.3753735032383159
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthropic--claude-sonnet-4.6_reasoning.csv,acceptable_match,1836,,,,347,178,1.4043583812082015e-13
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthropic--claude-fable-5.1_reasoning_batch.csv,acceptable_match,1836,,,,265,201,0.0034738160454748364
@@ -53,6 +55,7 @@ mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthr
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,536,40,6.990662422975842e-112
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,604,25,3.4450734421254754e-145
 mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,196,304,1.5634833390343306e-06
+mcnemar_exact,results/google--gemini-3.8-flash_reasoning_batch.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,179,233,0.008943328728729704
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/anthropic--claude-sonnet-4.6_reasoning.csv,acceptable_match,1836,,,,333,143,1.6053931435677512e-18
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/anthropic--claude-fable-5.1_reasoning_batch.csv,acceptable_match,1836,,,,304,219,0.0002328291333097521
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/openai--gpt-6-astra_reasoning_batch.csv,acceptable_match,1836,,,,40,674,1.3961834671541378e-149
@@ -69,6 +72,7 @@ mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/anthropic
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,579,62,3.9158736038843413e-106
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,639,39,7.151947714414143e-141
 mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,208,295,0.00012136653512095108
+mcnemar_exact,results/anthropic--claude-opus-4.8_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,236,269,0.15438204294477725
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/anthropic--claude-fable-5.1_reasoning_batch.csv,acceptable_match,1836,,,,180,285,1.2822778567569615e-06
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/openai--gpt-6-astra_reasoning_batch.csv,acceptable_match,1836,,,,27,851,1.8734342002275175e-213
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/openai--gpt-5.6-sol_reasoning_batch.csv,acceptable_match,1836,,,,31,763,1.0542139347136288e-183
@@ -84,6 +88,7 @@ mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/anthrop
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,399,72,6.112557426528202e-56
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,450,40,6.638419874522968e-89
 mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,100,377,7.356394773871364e-39
+mcnemar_exact,results/anthropic--claude-sonnet-4.6_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,142,365,1.1572610818558025e-23
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/openai--gpt-6-astra_reasoning_batch.csv,acceptable_match,1836,,,,46,765,5.0354137502445716e-169
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/openai--gpt-5.6-sol_reasoning_batch.csv,acceptable_match,1836,,,,58,685,6.730997262836891e-137
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/openai--gpt-5.5_reasoning.csv,acceptable_match,1836,,,,70,603,1.0686692536740708e-106
@@ -98,6 +103,7 @@ mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/an
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,481,49,3.254771747366924e-90
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,545,30,1.8421660188435683e-123
 mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,166,338,1.4494215336965137e-14
+mcnemar_exact,results/anthropic--claude-fable-5.1_reasoning_batch.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,157,275,1.4839847008151941e-08
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/openai--gpt-5.6-sol_reasoning_batch.csv,acceptable_match,1836,,,,220,128,9.322649752503522e-07
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/openai--gpt-5.5_reasoning.csv,acceptable_match,1836,,,,270,84,6.804813514647127e-24
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/openai--gpt-5.4-mini_reasoning.csv,acceptable_match,1836,,,,1007,18,1.1873854839758462e-270
@@ -111,6 +117,7 @@ mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/anthropic-
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,1164,13,0.0
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,1241,7,0.0
 mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,595,48,4.943032596903972e-121
+mcnemar_exact,results/openai--gpt-6-astra_reasoning_batch.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,646,45,2.4167576831016805e-137
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/openai--gpt-5.5_reasoning.csv,acceptable_match,1836,,,,205,111,1.3699581239373074e-07
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/openai--gpt-5.4-mini_reasoning.csv,acceptable_match,1836,,,,920,23,2.1112189747213008e-238
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/deepseek--deepseek-v4-pro_reasoning.csv,acceptable_match,1836,,,,707,49,2.1203825855056084e-150
@@ -123,6 +130,7 @@ mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/anthropic-
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,1071,12,9.978667939734112e-299
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,1149,7,0.0
 mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,507,52,9.277726453400818e-95
+mcnemar_exact,results/openai--gpt-5.6-sol_reasoning_batch.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,575,66,2.539790985488712e-102
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/openai--gpt-5.4-mini_reasoning.csv,acceptable_match,1836,,,,822,19,3.483406714257357e-215
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/deepseek--deepseek-v4-pro_reasoning.csv,acceptable_match,1836,,,,622,58,2.9548194845599256e-120
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/moonshotai--kimi-k2.6_reasoning.csv,acceptable_match,1836,,,,875,13,3.0877346920095143e-239
@@ -134,6 +142,7 @@ mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/anthropic--claude-op
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,979,14,2.2981946108949814e-268
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,1054,6,3.1626821717087476e-304
 mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,409,48,1.799430387098828e-72
+mcnemar_exact,results/openai--gpt-5.5_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,483,68,4.258324072178299e-78
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/deepseek--deepseek-v4-pro_reasoning.csv,acceptable_match,1836,,,,96,335,4.3457313266380146e-32
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/moonshotai--kimi-k2.6_reasoning.csv,acceptable_match,1836,,,,214,155,0.002486800307402803
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/mistralai--mistral-small-2603_reasoning.csv,acceptable_match,1836,,,,280,88,1.9260801120908675e-24
@@ -144,6 +153,7 @@ mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/anthropic--clau
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,258,96,2.9156300199122638e-18
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,306,61,2.3034710852283386e-40
 mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,52,494,2.1113599100520376e-91
+mcnemar_exact,results/openai--gpt-5.4-mini_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,72,460,3.2986832330713984e-70
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/moonshotai--kimi-k2.6_reasoning.csv,acceptable_match,1836,,,,392,94,2.768885458456536e-44
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/mistralai--mistral-small-2603_reasoning.csv,acceptable_match,1836,,,,484,53,4.009648586313837e-88
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/qwen--qwen3.7-plus_reasoning.csv,acceptable_match,655,,,,165,30,8.741545923616698e-24
@@ -153,6 +163,7 @@ mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/anthropic-
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,471,70,5.3856359184113554e-74
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,516,32,1.528428203239436e-113
 mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,141,344,1.250291685577078e-20
+mcnemar_exact,results/deepseek--deepseek-v4-pro_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,176,325,2.7255289818699978e-11
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/mistralai--mistral-small-2603_reasoning.csv,acceptable_match,1836,,,,250,117,3.2447301635864982e-12
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/qwen--qwen3.7-plus_reasoning.csv,acceptable_match,655,,,,88,52,0.0029587002331942554
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/deepseek--deepseek-v4.1-flash_reasoning.csv,acceptable_match,1836,,,,57,503,3.4165748065491653e-90
@@ -161,6 +172,7 @@ mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/anthropic--cla
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,230,127,5.4806422818573034e-08
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,268,82,3.544877529954376e-24
 mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,53,554,3.0320776391400526e-106
+mcnemar_exact,results/moonshotai--kimi-k2.6_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,80,527,1.204247958419341e-81
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/qwen--qwen3.7-plus_reasoning.csv,acceptable_match,655,,,,48,73,0.02870319917373694
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/deepseek--deepseek-v4.1-flash_reasoning.csv,acceptable_match,1836,,,,47,626,3.399627862554506e-130
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/meta--muse-spark-1.3-contributor_reasoning.csv,acceptable_match,1836,,,,35,873,1.636934958598919e-210
@@ -168,24 +180,32 @@ mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/anthro
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,144,174,0.10374968087392443
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,158,105,0.0012998119551125087
 mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,30,664,8.855109385842015e-157
+mcnemar_exact,results/mistralai--mistral-small-2603_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,51,631,3.425080912451991e-128
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/deepseek--deepseek-v4.1-flash_reasoning.csv,acceptable_match,655,,,,19,218,5.121533707045272e-44
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/meta--muse-spark-1.3-contributor_reasoning.csv,acceptable_match,655,,,,11,282,3.700548785528703e-69
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/anthropic--claude-opus-5.5_reasoning.csv,acceptable_match,655,,,,3,407,8.688504863681862e-117
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,655,,,,66,79,0.3189894748159884
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,655,,,,77,32,1.9380484093664115e-05
 mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,655,,,,14,227,1.0492434512176862e-50
+mcnemar_exact,results/qwen--qwen3.7-plus_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,655,,,,18,229,9.298823597556063e-48
 mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/meta--muse-spark-1.3-contributor_reasoning.csv,acceptable_match,1836,,,,134,393,1.6005462291291196e-30
 mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/anthropic--claude-opus-5.5_reasoning.csv,acceptable_match,1836,,,,22,718,3.0742396472056073e-181
 mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,609,60,2.3852446626377008e-115
 mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,657,25,2.9920071280843684e-160
 mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,209,264,0.012948157890842995
+mcnemar_exact,results/deepseek--deepseek-v4.1-flash_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,259,260,1.0
 mcnemar_exact,results/meta--muse-spark-1.3-contributor_reasoning.csv,results/anthropic--claude-opus-5.5_reasoning.csv,acceptable_match,1836,,,,43,480,1.763242320477274e-94
 mcnemar_exact,results/meta--muse-spark-1.3-contributor_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,835,27,7.420692126777073e-209
 mcnemar_exact,results/meta--muse-spark-1.3-contributor_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,907,16,3.341042729813839e-244
 mcnemar_exact,results/meta--muse-spark-1.3-contributor_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,343,139,5.944860388239397e-21
+mcnemar_exact,results/meta--muse-spark-1.3-contributor_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,405,147,7.016056761482322e-29
 mcnemar_exact,results/anthropic--claude-opus-5.5_reasoning.csv,results/anthropic--claude-sonnet-5.5_reasoning.csv,acceptable_match,1836,,,,1255,10,0.0
 mcnemar_exact,results/anthropic--claude-opus-5.5_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,1329,1,0.0
 mcnemar_exact,results/anthropic--claude-opus-5.5_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,661,20,2.9334572374184606e-167
+mcnemar_exact,results/anthropic--claude-opus-5.5_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,719,24,3.966576915788377e-179
 mcnemar_exact,results/anthropic--claude-sonnet-5.5_reasoning.csv,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,acceptable_match,1836,,,,181,98,7.64610886523458e-07
 mcnemar_exact,results/anthropic--claude-sonnet-5.5_reasoning.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,29,633,4.241870118626907e-149
+mcnemar_exact,results/anthropic--claude-sonnet-5.5_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,39,589,3.7276072031511755e-127
 mcnemar_exact,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,results/openai--gpt-6-luna_reasoning.csv,acceptable_match,1836,,,,18,705,1.710155560281174e-182
+mcnemar_exact,results/anthropic--claude-haiku-5.5_reasoning_batch.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,27,660,7.039735007546981e-159
+mcnemar_exact,results/openai--gpt-6-luna_reasoning.csv,results/openai--gpt-6.2-sol_reasoning_batch.csv,acceptable_match,1836,,,,244,190,0.010872559231189507

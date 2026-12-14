@@ -59,12 +59,17 @@ effort label and others a fixed reasoning-token budget. Comparisons between
 conditions therefore describe the configured products, not a controlled equal
 compute intervention.
 
+The same label can also produce very different amounts of reasoning within one
+family. At `minimal` effort, the median response used 9 completion tokens for
+GPT-6.2 Sol and 125 for GPT-5.6 Sol, so their difference in accuracy cannot be
+attributed to bird knowledge alone.
+
 The original no-reasoning runs were captured on 2026-06-24 and the original
 reasoning runs on 2026-06-29. The Fable 5.1 and GPT-5.6 reasoning runs added in
 v1.1 were captured on 2026-09-02. The Gemini 3.8 Flash and GPT-6 Astra runs
 added in v1.2 were completed on 2026-09-08. The Claude Opus 5.5, Claude Sonnet
-5.5, Claude Haiku 5.5, and GPT-6 Luna runs added in v1.3 were completed on
-2026-12-12. The Qwen reasoning run was deliberately
+5.5, Claude Haiku 5.5, GPT-6 Luna, and GPT-6.2 Sol runs added in v1.3 were
+completed on 2026-12-12. The Qwen reasoning run was deliberately
 stopped after 655 of 1,836
 species because of excessive latency and poor interim performance; it is
 reported as partial and is not directly comparable to complete-run percentages.
@@ -80,7 +85,7 @@ reasoning effort, temperature, and token limit.
   200 species each had submitted or collected in batches are excluded.
 - Claude Sonnet 5.5: mixed run, with 1,400 species from batches and 436 from
   synchronous requests. `execution_mode` and `batch_id` identify each row.
-- Claude Haiku 5.5: run entirely in batches.
+- Claude Haiku 5.5 and GPT-6.2 Sol: run entirely in batches.
 
 For the 200 species GPT-6 Luna answered in both modes, 131 were correct in batch
 and 133 synchronously (exact McNemar p = 0.86), though only 144 normalized
@@ -130,7 +135,7 @@ Raw model responses are retained in `results/`. The tags
 classifications, and original statistical reports. Tag `v1.1` adds the Fable
 5.1 and GPT-5.6 reasoning results without changing the reference dataset or
 scoring protocol. Tag `v1.2` adds the Gemini 3.8 Flash and GPT-6 Astra results.
-Version 1.3 adds the Claude 5.5 family and GPT-6 Luna.
+Version 1.3 adds the Claude 5.5 family, GPT-6 Luna, and GPT-6.2 Sol.
 Dataset, prompt, and configuration hashes are recorded automatically for new
 runs.
 
