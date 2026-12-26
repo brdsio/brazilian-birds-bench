@@ -1,13 +1,16 @@
 {
   "benchmark_mode": "reasoning",
   "concurrency": 10,
+  "config_matches_git_commit": false,
   "config_sha256": "6156631080ba62d2edd76995951b3d02a3ee2ddec5ef5cc4fb5d4f828e4c64fe",
+  "config_snapshot_commit": null,
   "dataset": "src/data/benchmark_dataset.csv",
   "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
   "execution_mode": "openrouter_synchronous",
   "execution_note": "Switched from the Batch API to synchronous requests because the first batch was taking too long (no responses after about 2 hours). All 1,836 species were run synchronously; the 200-species batch is not part of this result. Requests refused for insufficient credit (HTTP 402) were retried with --resume; completed answers were never rerun.",
   "git_commit": "8163f2a4b8da3e2ce565cf00dc10663243b0f9a2",
   "max_tokens": 2048,
+  "original_manifest_started_at_utc": "2026-12-12T14:59:17.091282+00:00",
   "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
   "provider_config": null,
   "provider_fallback_allowed": "False",
@@ -18,7 +21,19 @@
   "requested_model": "anthropic/claude-opus-5.5",
   "requested_provider": "",
   "requests_version": "2.34.2",
+  "rows_by_run_started_at_utc": {
+    "2026-12-12T14:59:15.856671+00:00": 270,
+    "2026-12-12T15:01:22.863811+00:00": 67,
+    "2026-12-12T15:04:35.558050+00:00": 87,
+    "2026-12-12T15:08:14.173840+00:00": 78,
+    "2026-12-12T15:11:40.543096+00:00": 45,
+    "2026-12-12T15:14:56.532906+00:00": 39,
+    "2026-12-12T15:18:13.805629+00:00": 19,
+    "2026-12-12T15:21:19.231333+00:00": 848,
+    "2026-12-12T15:28:46.173351+00:00": 344,
+    "2026-12-12T15:32:40.329976+00:00": 39
+  },
   "run_completed_at_utc": "2026-12-12T15:32:58.875319+00:00",
-  "run_started_at_utc": "2026-12-12T14:59:17.091282+00:00",
+  "run_started_at_utc": "2026-12-12T14:59:15.856671+00:00",
   "temperature": 0.0
 }

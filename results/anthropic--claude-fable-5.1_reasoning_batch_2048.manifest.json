@@ -1,0 +1,263 @@
+{
+  "batch_details": [
+    {
+      "created_at": 1798314876,
+      "finalized_at": 1798315200,
+      "id": "batch-1798314876-hvbNIlCN2O6185Od9BuL",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 200,
+        "failed": 0,
+        "total": 200
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 3358,
+        "cost": 0.158085,
+        "is_byok": false,
+        "prompt_tokens": 14827,
+        "total_tokens": 18185
+      }
+    },
+    {
+      "created_at": 1798315219,
+      "finalized_at": 1798315410,
+      "id": "batch-1798315219-jB8260MDwvaEIwZllul0",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 200,
+        "failed": 0,
+        "total": 200
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 4353,
+        "cost": 0.184205,
+        "is_byok": false,
+        "prompt_tokens": 15076,
+        "total_tokens": 19429
+      }
+    },
+    {
+      "created_at": 1798315441,
+      "finalized_at": 1798315884,
+      "id": "batch-1798315441-Xlfjr4bR1bwobDgog7bj",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 200,
+        "failed": 0,
+        "total": 200
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 4292,
+        "cost": 0.18086,
+        "is_byok": false,
+        "prompt_tokens": 14712,
+        "total_tokens": 19004
+      }
+    },
+    {
+      "created_at": 1798315906,
+      "finalized_at": 1798316163,
+      "id": "batch-1798315906-NCQeQBO4PEtoK379sAzf",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 200,
+        "failed": 0,
+        "total": 200
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 6014,
+        "cost": 0.22544,
+        "is_byok": false,
+        "prompt_tokens": 15018,
+        "total_tokens": 21032
+      }
+    },
+    {
+      "created_at": 1798316189,
+      "finalized_at": 1798316386,
+      "id": "batch-1798316189-GPbN5TbffLydhMlXlLMb",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 200,
+        "failed": 0,
+        "total": 200
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 9811,
+        "cost": 0.32074,
+        "is_byok": false,
+        "prompt_tokens": 15093,
+        "total_tokens": 24904
+      }
+    },
+    {
+      "created_at": 1798316618,
+      "finalized_at": 1798316916,
+      "id": "batch-1798316618-I78RAD2gZhWkeL96xx4P",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 180,
+        "failed": 0,
+        "total": 180
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 8493,
+        "cost": 0.27959,
+        "is_byok": false,
+        "prompt_tokens": 13453,
+        "total_tokens": 21946
+      }
+    },
+    {
+      "created_at": 1798316931,
+      "finalized_at": 1798317148,
+      "id": "batch-1798316931-VSPDi1hcyO3rMF6y5UNV",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 180,
+        "failed": 0,
+        "total": 180
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 10543,
+        "cost": 0.33006,
+        "is_byok": false,
+        "prompt_tokens": 13297,
+        "total_tokens": 23840
+      }
+    },
+    {
+      "created_at": 1798317153,
+      "finalized_at": 1798317450,
+      "id": "batch-1798317153-MGZSsQEw41dHZ2mzmX4v",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 180,
+        "failed": 0,
+        "total": 180
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 9956,
+        "cost": 0.316125,
+        "is_byok": false,
+        "prompt_tokens": 13445,
+        "total_tokens": 23401
+      }
+    },
+    {
+      "created_at": 1798317466,
+      "finalized_at": 1798317924,
+      "id": "batch-1798317466-6eTvKXgcIFADWEIVYHms",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 180,
+        "failed": 0,
+        "total": 180
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 7233,
+        "cost": 0.247385,
+        "is_byok": false,
+        "prompt_tokens": 13312,
+        "total_tokens": 20545
+      }
+    },
+    {
+      "created_at": 1798317931,
+      "finalized_at": 1798318388,
+      "id": "batch-1798317931-2UGzNS1aOtIuodb1su2V",
+      "model": "anthropic/claude-fable-5.1-20260831",
+      "provider": "Anthropic",
+      "request_counts": {
+        "completed": 116,
+        "failed": 0,
+        "total": 116
+      },
+      "status": "completed",
+      "usage": {
+        "completion_tokens": 4591,
+        "cost": 0.15769,
+        "is_byok": false,
+        "prompt_tokens": 8583,
+        "total_tokens": 13174
+      }
+    }
+  ],
+  "batch_ids": [
+    "batch-1798314876-hvbNIlCN2O6185Od9BuL",
+    "batch-1798315219-jB8260MDwvaEIwZllul0",
+    "batch-1798315441-Xlfjr4bR1bwobDgog7bj",
+    "batch-1798315906-NCQeQBO4PEtoK379sAzf",
+    "batch-1798316189-GPbN5TbffLydhMlXlLMb",
+    "batch-1798316618-I78RAD2gZhWkeL96xx4P",
+    "batch-1798316931-VSPDi1hcyO3rMF6y5UNV",
+    "batch-1798317153-MGZSsQEw41dHZ2mzmX4v",
+    "batch-1798317466-6eTvKXgcIFADWEIVYHms",
+    "batch-1798317931-2UGzNS1aOtIuodb1su2V"
+  ],
+  "batch_variant": "anthropic/claude-fable-5.1:batch",
+  "benchmark_mode": "reasoning",
+  "catalog_canonical_slug": "anthropic/claude-fable-5.1-20260831",
+  "chunk_size": 180,
+  "chunk_size_history": [
+    {
+      "chunk_size": 200,
+      "first_batch": 1
+    },
+    {
+      "chunk_size": 180,
+      "first_batch": 6,
+      "reason": "User approved smaller batches after HTTP 402"
+    }
+  ],
+  "completed_count": 1836,
+  "config_sha256": "3cdbf5962ebb45955b2843d4cb159b92d0365a11bbf52e6fafc5bb9af7640302",
+  "cost_source": "OpenRouter Batch API usage.cost",
+  "cost_usd": 2.40018,
+  "dataset": "src/data/benchmark_dataset.csv",
+  "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
+  "execution_mode": "openrouter_batch_sequence",
+  "first_submission_unix": 1798314876,
+  "git_commit": "1e0bb3aeee06038079690caeafe0b5be38bfa343",
+  "initial_state_created_at_utc": "2026-12-26T19:48:35.145930+00:00",
+  "max_tokens": 2048,
+  "output": "results/anthropic--claude-fable-5.1_reasoning_batch_2048.csv",
+  "poll_seconds": 30,
+  "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
+  "provider": [
+    "Anthropic"
+  ],
+  "provider_config": null,
+  "python_version": "3.12.3",
+  "reasoning_config": {
+    "effort": "low"
+  },
+  "requested_model": "anthropic/claude-fable-5.1",
+  "requests_version": "2.34.2",
+  "resolved_model": [
+    "anthropic/claude-fable-5.1"
+  ],
+  "run_completed_at_utc": "2026-12-26T20:53:14.028597+00:00",
+  "run_started_at_utc": "2026-12-26T19:48:35.141310+00:00",
+  "schema_version": 1,
+  "temperature": 0.0,
+  "tools": []
+}
