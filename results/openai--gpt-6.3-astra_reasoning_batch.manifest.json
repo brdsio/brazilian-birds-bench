@@ -46,6 +46,7 @@
   "config_matches_git_commit": false,
   "config_sha256": "16e9279d1a727e045cc7a41fd8c51bf7b8e93ebfee367ae4a05e7235f1ac6d58",
   "config_snapshot_commit": null,
+  "config_snapshot_path": "results/configs/16e9279d1a727e045cc7a41fd8c51bf7b8e93ebfee367ae4a05e7235f1ac6d58.json",
   "dataset": "src/data/benchmark_dataset.csv",
   "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
   "execution_mode": "openrouter_batch_sequence",

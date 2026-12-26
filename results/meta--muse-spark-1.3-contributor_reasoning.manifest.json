@@ -1,5 +1,6 @@
 {
   "benchmark_mode": "reasoning",
+  "completed_count": 1836,
   "concurrency": 16,
   "config_matches_git_commit": false,
   "config_sha256": "651641b3865d7cf7a5cc76229ac24ab11c4060caf6067755ba43bddcbc4e9b58",
@@ -9,6 +10,7 @@
   "git_commit": "861295cb63326252421fb3119d0aad935716ad8e",
   "max_tokens": 2048,
   "original_manifest_started_at_utc": "2026-09-15T14:36:38.576424+00:00",
+  "output": "results/meta--muse-spark-1.3-contributor_reasoning.csv",
   "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
   "provider_config": null,
   "provider_fallback_allowed": "False",

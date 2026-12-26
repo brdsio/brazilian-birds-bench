@@ -10,7 +10,12 @@
     "batch-1797089655-q46NDBF7oEG8X0amKC7L"
   ],
   "benchmark_mode": "reasoning",
+  "blocked_by_execution_mode": {
+    "openrouter_batch_sequence": 325,
+    "openrouter_synchronous": 93
+  },
   "blocked_count": 418,
+  "completed_count": 1836,
   "concurrency": 10,
   "config_matches_git_commit": false,
   "config_sha256": "6156631080ba62d2edd76995951b3d02a3ee2ddec5ef5cc4fb5d4f828e4c64fe",
@@ -18,9 +23,10 @@
   "dataset": "src/data/benchmark_dataset.csv",
   "dataset_sha256": "df6d737917b5d47bd7b2730d49c872473eeb38ad7b697d7f9e1dd061c842342e",
   "execution_mode": "mixed_batch_and_synchronous",
-  "execution_note": "Switched from the Batch API to synchronous requests partway through because the batch run was taking too long. 1,400 species come from batches and 436 from synchronous requests; execution_mode and batch_id identify each row. The provider content filter stopped 418 responses (finish_reason content_filter); they count as incorrect.",
+  "execution_note": "The final CSV covers all 1,836 eligible species. batch_count counts species from seven batches of 200. The remaining 436 species were run synchronously because batches were taking too long. The provider blocked 325 batch and 93 synchronous responses. All 418 count as incorrect.",
   "git_commit": "8163f2a4b8da3e2ce565cf00dc10663243b0f9a2",
   "max_tokens": 2048,
+  "output": "results/anthropic--claude-sonnet-5.5_reasoning.csv",
   "prompt_sha256": "2cf9e7f88e9d3e34f668231b6d05aadf6f0b9400a839114d823288ade52c226b",
   "provider_config": null,
   "provider_fallback_allowed": "False",
