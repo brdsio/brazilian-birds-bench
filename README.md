@@ -128,7 +128,7 @@ The runs disagreed on which answers were correct for **246 species**. The first 
 ### How comparable are the runs?
 
 - **Reasoning effort.** Some configurations specify token budgets and others use effort labels. Even at the same requested `minimal` effort, median completion length was 125 tokens for GPT-5.6 Sol and 9 for GPT-6.2 Sol. Token counts alone cannot explain the accuracy gap.
-- **Delivery.** The score includes the ability to return a usable answer through the API. Kimi K2.6 exhausted its output budget on 588 species. Sonnet 5.5 used both batch and synchronous requests. See the [execution notes](METHODS.md#execution-mode-of-the-v13-runs).
+- **Delivery.** The score includes the ability to return a usable answer through the API. The benchmark classified 588 Kimi K2.6 responses as truncated in the reasoning run. Sonnet 5.5 used both batch and synchronous requests. See the [execution notes](METHODS.md#execution-mode-of-the-v13-runs).
 - **Uncertainty.** There is one generation per species per configuration. Bootstrapping species describes variation across birds. Repeated runs would be needed to measure variation across calls. Public checklists may also appear in training data. The benchmark does not measure how often a species appeared there.
 
 ## Reproduce the results
@@ -476,6 +476,8 @@ and [run manifest](results/openai--gpt-6.3-astra_reasoning_batch.manifest.json).
 | anthropic/claude-sonnet-5.5  |  376 |  60 |  81 |  22 | 879 | 0 |   0 | 418 |
 | mistralai/mistral-small-2603 |  346 |  86 | 269 | 192 | 900 | 0 |  43 |   0 |
 | anthropic/claude-haiku-5.5   |  293 |  36 |  93 |  44 | 1365 | 0 |   0 |   5 |
+
+The `truncated` column counts rows with `generation_status=truncated`. In the reasoning runs, the API returned `finish_reason=length` for 578 Kimi K2.6 responses and 67 DeepSeek V4 Pro responses. The saved CSVs flag another 10 and 5 responses, respectively, as truncated despite a different or missing finish reason. This brings the totals to 588 and 72. Rows classified as API errors are counted separately.
 
 Counts include all 1,836 species except for Qwen’s partial reasoning run (655). The DeepSeek V4.1 Flash row totals 1,835 because one empty response is omitted from the displayed categories. It remains in the accuracy denominator. The Fable row uses the original 512-token run.
 
